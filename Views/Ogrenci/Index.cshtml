@@ -1,0 +1,28 @@
+﻿@model List<Ogrenci>
+
+
+<style>
+    .card {
+        margin-bottom: 20px;
+        margin-left: 20px;
+    }
+</style>
+<h1>Öğrenci Listesi</h1>
+<a asp-action="Ekle" asp-controller="Ogrenci" class="btn btn-success">Yeni Öğrenci Ekle</a>
+
+<br><br>
+<div class="row">
+
+@foreach (Ogrenci ogrenci in Model)
+{
+    <div class="card col-md-4 mb-3" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">@ogrenci.Ad @ogrenci.Soyad</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">Numarası : @ogrenci.Id</h6>
+            <p class="card-text">Sınıfı : @ogrenci.Sinif / Bölümü : @ogrenci.BolumAdi</p>
+                <a  class="card-link">Düzenle</a>
+                <a  class="card-link" asp-action="Sil" asp-controller="Ogrenci" asp-route-id="@ogrenci.Id">Sil</a>
+        </div>
+    </div>
+}
+</div>

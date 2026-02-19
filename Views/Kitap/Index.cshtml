@@ -1,0 +1,37 @@
+﻿@model List<Kitap>
+
+
+
+<h1>Kitap Listesi</h1>
+<a asp-controller="Kitap" asp-action="Ekle" class="btn btn-success">Yeni Kitap Ekle</a>
+<br><br>
+<table class="table table-striped">
+    <tr>
+        <th>Id</th>
+        <th>Ad</th>
+        <th>Yazar</th>
+        <th>Kategori</th>
+        <th>Sayfa Sayısı</th>
+        <th>Düzenle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach(var kitap in Model){
+        <tr>
+            <td>@kitap.Id</td>
+            <td>@kitap.Ad</td>
+            <td>@kitap.Yazar</td>
+            <td>@kitap.Kategori</td>
+            <td>@kitap.SayfaSayisi</td>
+
+            <td>
+                <a class="btn btn-primary" asp-action="Duzenle" asp-controller="Kitap" asp-route-id="@kitap.Id">Düzenle</a>      
+            </td>
+            <td>
+                <a class="btn btn-danger" asp-action="Sil" asp-controller="Kitap" asp-route-id="@kitap.Id">Sil</a>
+            </td>
+            
+
+        </tr>
+    }
+
+</table>

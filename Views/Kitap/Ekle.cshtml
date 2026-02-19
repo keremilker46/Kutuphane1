@@ -1,0 +1,23 @@
+<form asp-controller="Kitap" asp-action="Ekle" method="post">
+       <div class="form-group">
+        <label for="Id">Kitap Id: </label>
+        <input type="number" class="form-control" id="Id" name="Id" required>
+    </div>
+    <div class="form-group">
+        <label for="Ad">Kitap Adı</label>
+        <input type="text" class="form-control" id="Ad" name="Ad" required>
+    </div>
+    <div class="form-group">
+        <label for="Yazar">Yazar</label>
+        <input type="text" class="form-control" id="Yazar" name="Yazar" required>
+    </div>
+    <div class="form-group">
+        <label for="Kategori">Kategori</label>
+        <input type="text" class="form-control" id="Kategori" name="Kategori" required>
+    </div>
+    <div class="form-group">
+        <label for="SayfaSayisi">Sayfa Sayısı</label>
+        <input type="number" class="form-control" id="SayfaSayisi" name="SayfaSayisi" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Ekle</button>
+</form>
